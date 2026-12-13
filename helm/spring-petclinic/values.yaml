@@ -1,0 +1,172 @@
+# Default values for spring-petclinic.
+
+nameOverride: ""
+fullnameOverride: ""
+
+global:
+  # Spring profile used by every Spring service.
+  springProfilesActive: docker
+  # Used to build in-cluster DNS names in the Prometheus scrape config.
+  clusterDomain: cluster.local
+  imagePullSecrets: []
+  # Image used by the initContainers that wait for config-server / discovery-server.
+  waitImage:
+    repository: busybox
+    tag: latest
+    pullPolicy: IfNotPresent
+  podAnnotations: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+# Secret settings for genai-service.
+genaiSecrets:
+  existingSecret: ""
+  openaiApiKey: "demo"
+  azureOpenaiKey: ""
+  azureOpenaiEndpoint: ""
+
+configServer:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: springcommunity/spring-petclinic-config-server
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 8888
+  tcpReadinessProbe: true
+  resources: {}
+  env: []
+
+discoveryServer:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: springcommunity/spring-petclinic-discovery-server
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 8761
+  tcpReadinessProbe: true
+  resources: {}
+  env: []
+
+customersService:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: springcommunity/spring-petclinic-customers-service
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 8081
+  resources: {}
+  env: []
+
+visitsService:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: springcommunity/spring-petclinic-visits-service
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 8082
+  resources: {}
+  env: []
+
+vetsService:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: springcommunity/spring-petclinic-vets-service
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 8083
+  resources: {}
+  env: []
+
+genaiService:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: springcommunity/spring-petclinic-genai-service
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 8084
+  resources: {}
+  env: []
+
+apiGateway:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: springcommunity/spring-petclinic-api-gateway
+    tag: latest
+    pullPolicy: Always
+  service:
+    type: LoadBalancer
+    port: 8080
+    annotations: {}
+  resources: {}
+  env: []
+
+adminServer:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: springcommunity/spring-petclinic-admin-server
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 9090
+  resources: {}
+  env: []
+
+tracingServer:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: openzipkin/zipkin
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 9411
+  resources: {}
+  env: []
+
+prometheus:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: prom/prometheus
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 9090
+  resources: {}
+
+grafana:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: grafana/grafana
+    tag: latest
+    pullPolicy: Always
+  service:
+    port: 3000
+  adminUser: admin
+  adminPassword: admin
+  resources: {}
+  env: []
+
+# Optional Ingress configuration for api-gateway.
+ingress:
+  enabled: false
+  className: ""
+  host: petclinic.local
+  annotations: {}
+  tls: []
